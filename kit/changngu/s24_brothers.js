@@ -6,20 +6,20 @@
 // first tale's wedding, maeng/s12); and on the Kok, Wiang Chai Prakan going up, a town of earth and timber (cityWall
 // plain: a new frontier town, its ramparts of earth, as the ruins of the Lanna frontier towns are), people carrying
 // earth in at its gate, Phrom and his wife on the bank watching; its name comes up in gold.
-var C24_LONG = 40;
+var C24_LONG = 56.47;
 var C24_SOUND = {calls: []};
-var C24_LINES = [[1.4, 5.76, "C115"], [6.0, 10.44, "C116"], [10.64, 15.48, "C117"], [16.8, 20.78, "C118"], [25.0, 33.04, "C119"]];
+var C24_LINES = [[1.4, 8.93, "C115"], [9.23, 17.72, "C116"], [17.98, 25.47, "C117"], [26.88, 33.52, "C118"], [37.81, 49.45, "C119"]];
 // Its life (decorate.js; owner, 2026-10-25): two egrets over the fields of the new city once the words are done; and
 // over the wild bank, butterflies (2026-10-27).
 var C24_LIFE = [
   {name: "butterfly", kind: "butterfly", layer: "back", look: {size: 0.8, seed: 5},
-   course: [[24.2, 300, 990], [27, 520, 1000, "sip"], [30, 520, 1000], [35, 900, 980, "sip"], [37, 900, 980], [40, 1300, 990]]},
+   course: [[37.01, 300, 990], [40.78, 520, 1000, "sip"], [45.22, 520, 1000], [51.47, 900, 980, "sip"], [53.47, 900, 980], [56.47, 1300, 990]]},
   {name: "butterfly, right", kind: "butterfly", layer: "back", look: {kind: "birdwing", size: 0.7, seed: 6},
-   course: [[24.2, 1800, 960], [28, 1610, 990, "sip"], [31, 1610, 990], [40, 1100, 970]]},
-  {name: "egret", kind: "egret", layer: "back", look: {fly: true, size: 0.8, seed: 1}, course: [[33.4, -150, 380], [40.5, 2100, 330]]},
-  {name: "egret, behind", kind: "egret", layer: "back", look: {fly: true, size: 0.7, seed: 3}, course: [[34.0, -260, 430], [41.0, 2000, 360]]}
+   course: [[37.01, 1800, 960], [42.26, 1610, 990, "sip"], [46.71, 1610, 990], [56.47, 1100, 970]]},
+  {name: "egret", kind: "egret", layer: "back", look: {fly: true, size: 0.8, seed: 1}, course: [[49.87, -150, 380], [56.97, 2100, 330]]},
+  {name: "egret, behind", kind: "egret", layer: "back", look: {fly: true, size: 0.7, seed: 3}, course: [[50.47, -260, 430], [57.47, 2000, 360]]}
 ];
-var C24_CUTS = [15.8, 24.2];
+var C24_CUTS = [25.88, 37.01];
 var C24_PHANG = cngCrowned(Object.assign({}, CNG_KING, {age: 0.45}));  // Phang, the boys' father, older now, king again: his
                                                                         // crown on (the owner, 2026-11-19: "the king should be
                                                                         // wearing his crown again")
@@ -34,7 +34,7 @@ function c24Court(t) {
   cngClouds(t + 30, "day");
   pen.drawImage(cngCourt(), 0, 0);
   cngBeds(t, "court", "back");
-  var go = between(t, 11.6, 13.8), tx = mix(420, 760, go), wai = between(t, 13.9, 14.6);
+  var go = between(t, 19.54, 23.13), tx = mix(420, 760, go), wai = between(t, 23.29, 24.43);
   function kingAt(s) {                                                  // the king's look at second s: his hand out to Phrom
     var offers = between(s, 6.2, 7.2) * (1 - between(s, 10.4, 11.2)), going = between(s, 11.6, 13.8);
     return cngPerson("noble", C24_PHANG, {id: "phangagain", floor: "cross", face: -1, feel: "happy",
@@ -175,7 +175,7 @@ function c24Town(t) {
   }});
   decorate(t, C24_LIFE, "back");
   drawByZ(sprites);
-  var a = between(t, 33.2, 34.2) * (1 - between(t, 38.6, 39.6));      // the town's name
+  var a = between(t, 49.67, 50.67) * (1 - between(t, 55.07, 56.07));      // the town's name
   cngGoldName("เวียงไชยปราการ", "Wiang Chai Prakan, on the Kok", 960, 220, a);
   cngBeds(t, "fields", "frame");
   sceneryAir(t, {butterfly: null, petals: null, light: [0.45, 35]});

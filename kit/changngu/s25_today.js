@@ -3,16 +3,16 @@
 // heads on a snake's body, standing in its pool, the fountain lit (the Ministry of Culture's page: lit 18:00 to
 // 21:00); then Bua-kham, who tells the kit's tales, comes in, says what the tale teaches, and says goodbye with a wai,
 // as the first tale's goodbye (maeng/s14: the owner, 2026-10-21, a wai and not a wave); into black at the end.
-var C25_LONG = 30;
+var C25_LONG = 38.39;
 var C25_SOUND = {calls: []};
-var C25_LINES = [[1.4, 6.62, "C120"], [6.82, 10.26, "C121"], [13.0, 18.65, "C122"]];
+var C25_LINES = [[1.4, 10.99, "C120"], [11.26, 15.99, "C121"], [18.79, 26.98, "C122"]];
 // Its life (decorate.js; owner, 2026-10-25): a flock going home over the fields at dusk, after the words.
-var C25_LIFE = [{name: "flock home at dusk", kind: "flock", layer: "back", course: [[19.0, 2150, 300], [27.0, -320, 240]]}];
-var C25_SPEAKS = [[13.0, 18.25]];                      // Bua-kham says the moral herself: her mouth moves through it
-var C25_WAI = [18.8, 19.3, 23.2, 23.7];                // the hands come up, are joined, part, are down
+var C25_LIFE = [{name: "flock home at dusk", kind: "flock", layer: "back", course: [[27.39, 2150, 300], [35.39, -320, 240]]}];
+var C25_SPEAKS = [[18.79, 26.64]];                      // Bua-kham says the moral herself: her mouth moves through it
+var C25_WAI = [27.19, 27.69, 31.59, 32.09];                // the hands come up, are joined, part, are down
 var C25_POOL = [880, 800, 0.9];                        // the pool: its middle's x and y, its size
 var C25_RING = [880, 796, 370, 104];                   // the roundabout round it: its middle, its outer half-width and half-height
-var C25_CLOSE = [1.7, 9.6, 12.4];                      // close on the statue at 1.7 times, easing out to the wide from 9.6 to 12.4 s
+var C25_CLOSE = [1.7, 15.3, 18.19];                       // close on the statue at 1.7 times, easing out to the wide from 15.3 to 18.19 s
 
 // The road into Chiang Saen at dusk, painted once (the scenery pass, 2026-10-26): Chang Ngu's range in the dusk's
 // light, the paddies by the road, the town's trees painted at the right, all warm with the dusk; the road across.
@@ -85,7 +85,7 @@ function cngSceneToday(t) {
   statuePool(pen, pool[0], pool[1], pool[2], t);
   changNgu(pool[0], pool[1] - 60 * pool[2], {size: 0.36, face: 1, tail: "tuft"});   // its tail as the white Naga's (the owner,
                                                           // 2026-11-19: "add a tail to the 3 headed elephant snake like the white naga's tail")
-  var look = cast("buakham", {size: 0.86, id: "buakhamcng", smile: 1}), walk = stroll(t, 2120, 1460, 10.4, look);
+  var look = cast("buakham", {size: 0.86, id: "buakhamcng", smile: 1}), walk = stroll(t, 2120, 1460, 16.19, look);
   if (t > walk.arrives) {
     var speaking = C25_SPEAKS.some(function (s) { return t >= s[0] && t < s[1]; });
     var w = C25_WAI, up = c25Ease((t - w[0]) / (w[1] - w[0])) * (1 - c25Ease((t - w[2]) / (w[3] - w[2])));

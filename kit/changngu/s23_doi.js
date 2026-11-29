@@ -4,12 +4,12 @@
 // paddies (chiangsaen.js karstHill, the owner's pick), where in a burst of light, as at the river, it becomes the pearl
 // snake again and slides into the cave at the hill's foot (the chronicle: "กลับกลายเป็นงูไปดังเก่าก็หนีเข้าสู่ดอย");
 // the hill's name comes up in gold.
-var C23_LONG = 40;
+var C23_LONG = 54.85;
 var C23_SOUND = {calls: []};
-var C23_LINES = [[1.4, 9.34, "C110"], [9.54, 14.78, "C111"], [16.0, 21.41, "C112"], [21.61, 25.07, "C113"], [26.0, 31.67, "C114"]];
-var C23_CUTS = [15.3];
+var C23_LINES = [[1.4, 12.0, "C110"], [12.27, 19.21, "C111"], [20.5, 31.64, "C112"], [31.9, 38.53, "C113"], [39.52, 46.46, "C114"]];
+var C23_CUTS = [19.8];
 var C23_HILL = [1360, 820, 1.7];                       // the hill: x, foot, size
-var C23_CHANGE = [21.4, 23.4];                         // the burst: the elephant becomes the snake
+var C23_CHANGE = [31.69, 35.62];                         // the burst: the elephant becomes the snake
 
 // Home: the elephant kneels; Phrom climbs down; its harness off; it rises and goes.
 function c23Home(t) {
@@ -19,11 +19,11 @@ function c23Home(t) {
   pen.save(); pen.translate(-cam, 0); pen.drawImage(village.back, 0, 0); pen.restore();
   pen.drawImage(cngForgeGround(null, false), 0, 0);       // the yard's beaten earth, and on it (not under it, as in v2)
   decorate(t, cngYard(300, 884, 7), "back");                 // the yard's fowl (owner, 2026-10-25)
-  var kneel = between(t, 1, 3) * (1 - between(t, 8, 9.5)), off = t > 6.2, go = between(t, 9, 15.3);
+  var kneel = between(t, 1, 3.58) * (1 - between(t, 10.41, 12.23)), off = t > 7.95, go = between(t, 11.73, 19.8);
   var ex = mix(980, WIDE + 400, go * go);
   var e = elephant(ex, 860, {size: 0.55, face: 1, colour: "#f1ddd3", regalia: !off, howdah: true, sit: kneel,
                              step: go > 0 ? t / BEAT / 2.4 : 0, trunk: 0.3});
-  var down = between(t, 3.2, 5.2), px = mix(e.seat[0], 620, down), py = mix(e.seat[1], 880, down);
+  var down = between(t, 3.86, 6.59), px = mix(e.seat[0], 620, down), py = mix(e.seat[1], 880, down);
   if (down <= 0) {                                         // in the howdah (the owner, 2026-11-18), his legs in it
     cngHowdahRider(e, 0.55, 1, cngPerson("boy", CNG_PHROM, {id: "phromdown", size: cngAgeSize(16), face: -1, feel: "happy",
                                                              reachA: undefined, reachB: undefined}));
@@ -35,7 +35,7 @@ function c23Home(t) {
                          step: go > 0 ? t / BEAT / 2.4 : 0, trunk: 0.3});                                 // to standing is not seen
     }
   } else {
-    var lifts = t > 5.4 && t < 6.6;                         // he lifts the harness off, then stands watching it go
+    var lifts = t > 6.86 && t < 8.5;                         // he lifts the harness off, then stands watching it go
     person(620, 880, cngPerson("boy", CNG_PHROM, {id: "phromdown", size: cngAgeSize(16), face: 1, feel: go > 0 ? "sad" : "happy",
                                                  handA: lifts ? liftHand(0.8) : undefined, at: [ex, 640]}));
     if (off) {
@@ -70,7 +70,7 @@ function c23Hill(t) {
   cngClouds(t + 50, "day");
   pen.drawImage(c23Plain(), 0, 0);
   var cave = [C23_HILL[0] + 16 * C23_HILL[2], C23_HILL[1]];
-  var walk = between(t, 15.5, C23_CHANGE[0]), ex = mix(200, cave[0] - 120, walk), changed = t > (C23_CHANGE[0] + C23_CHANGE[1]) / 2;
+  var walk = between(t, 20.0, C23_CHANGE[0]), ex = mix(200, cave[0] - 120, walk), changed = t > (C23_CHANGE[0] + C23_CHANGE[1]) / 2;
   if (!changed) {
     elephant(ex, 860, {size: 0.42, face: 1, colour: "#f1ddd3", step: walk < 1 ? t / BEAT / 2.4 : 0, trunk: 0.3});
   } else {                                                  // the snake, sliding into the cave: only what is outside shows
@@ -80,14 +80,14 @@ function c23Hill(t) {
     riverSnake(mix(cave[0] - 120, cave[0] + 620, slide), cave[1] + 4, {size: 0.6, face: 1, kind: "naga", tail: "tuft"});
     pen.restore();
   }
-  var people = between(t, 16, 26);                          // the people, far behind, following, then stopping to look
+  var people = between(t, 20.5, 39.52);                          // the people, far behind, following, then stopping to look
   for (var k = 0; k < 7; k++) {
     var x = mix(-200, 640, people) - k * 52, y = 856 + (k % 3) * 14;
     person(x, y, cngPerson(k % 2 ? "villager" : "weaver", {size: 0.42, id: "follower" + k, face: 1, step: people < 1 ? t / BEAT / 2 + k : 0,
                                                            feel: changed ? "surprised" : undefined, sabai: false}));
   }
   cngBurst(t, cave[0] - 80, 760, C23_CHANGE);
-  var a = between(t, 26.2, 27.2) * (1 - between(t, 33, 34));   // the hill's name
+  var a = between(t, 39.77, 41.03) * (1 - between(t, 47.85, 48.85));   // the hill's name
   cngGoldName("ดอยจ๊างงู", "Doi Chang Ngu, the hill of the snake elephant", 560, 220, a);
   cngBeds(t, "fields", "frame");
   sceneryAir(t, {butterfly: null, petals: null, light: [0.45, 31]});

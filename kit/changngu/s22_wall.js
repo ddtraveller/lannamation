@@ -4,10 +4,10 @@
 // chronicle: Indra, pitying the Khom, "บังคับยังเทวบุตร ให้ลงมาเนรมิตกำแพงหินศิลา", sent a deva to make a wall of stone);
 // and on the road the deva comes down in its light and a wall of cut stone rises across the way before the elephant;
 // Phrom stops, looks, and turns back; far off, beyond the wall, the Khom go on down the Ping to the sea.
-var C22_LONG = 42;
+var C22_LONG = 59.04;
 var C22_SOUND = {calls: []};
-var C22_LINES = [[1.4, 6.09, "C105"], [10.8, 15.49, "C106"], [16.0, 22.38, "C107"], [29.4, 32.62, "C108"], [33.6, 37.96, "C109"]];
-var C22_CUTS = [9.8, 23.0];
+var C22_LINES = [[1.4, 9.49, "C105"], [14.26, 21.95, "C106"], [22.52, 33.11, "C107"], [40.2, 46.31, "C108"], [47.37, 54.94, "C109"]];
+var C22_CUTS = [13.26, 33.8];
 var C22_ROAD = 900;
 
 // The road south through the forest, painted once (the scenery pass, 2026-10-26): Chang Ngu's range, the slope
@@ -74,7 +74,7 @@ function c22Heaven(t) {
   var gold = ["#d9c8e8", "#f2dcc4", "#fff6e0"];             // soft clouds lit gold from within, above and below
   sceneryClouds(t * 3 + 10, {colours: gold, count: 5, top: 60, bottom: 360, wide: [360, 620], seed: 22});
   sceneryClouds(t * 3 + 40, {colours: gold, count: 6, top: 700, bottom: 1040, wide: [420, 720], seed: 23});
-  var down = between(t, 16, 20.8);
+  var down = between(t, 22.52, 30.8);
   if (down > 0) {
     thewada(mix(WIDE / 2, WIDE / 2 + 200, down), mix(320, 1200, down * down), t, {size: 1.1, face: 1, scarves: true, light: 1});
   }
@@ -94,13 +94,13 @@ function cngSceneWall(t) {
     c22Heaven(t);
   } else {
     c22Road(t, 0);
-    var far = between(t, 33.6, 41);                         // beyond, the Ping winding to the south, the Khom far down it
+    var far = between(t, 47.37, 58.04);                         // beyond, the Ping winding to the south, the Khom far down it
     pen.strokeStyle = "#86aca8"; pen.lineWidth = 14;
     pen.beginPath(); pen.moveTo(1720, 650); pen.quadraticCurveTo(1880, 700, 1840, 780); pen.stroke();
     pen.fillStyle = "#1e1e24";
     for (var k = 0; k < 8; k++) { pen.beginPath(); pen.arc(mix(1730, 1850, far) + k * 7, mix(654, 740, far) + 3 * Math.sin(k), 3, 0, 7); pen.fill(); }
-    var rise = between(t, 23.6, 28.4);
-    var deva = between(t, 23, 26) * (1 - between(t, 31, 33));
+    var rise = between(t, 34.4, 39.2);
+    var deva = between(t, 33.8, 36.8) * (1 - between(t, 43.53, 46.77));
     if (deva > 0) {                                          // the deva over the road, in its light
       var g = pen.createRadialGradient(1420, 280, 20, 1420, 280, 520);
       g.addColorStop(0, "rgba(255, 244, 200, " + (0.6 * deva).toFixed(3) + ")"); g.addColorStop(1, "rgba(255, 230, 160, 0)");
@@ -110,7 +110,7 @@ function cngSceneWall(t) {
       pen.restore();
     }
     risingWall(pen, 1100, C22_ROAD + 20, 560, 380, rise);
-    var stop = between(t, 23, 26.5), turn = t > 30.4, back = between(t, 31, 41);
+    var stop = between(t, 33.8, 37.3), turn = t > 42.28, back = between(t, 43.53, 58.04);
     var ex = turn ? mix(860, -400, back) : mix(-300, 860, stop);
     c22Riders(t, ex, (stop > 0 && stop < 1) || (turn && back < 1), turn ? -1 : 1);
   }
