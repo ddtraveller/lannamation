@@ -30,7 +30,7 @@ var C26_ROWS = [
   ["gap"],
   ["head", "เสียงเล่าเรื่อง", "Narration"],
   ["line", "อมรรัตน์ ใจจา · Amornrat Jaijar"],
-  ["line", "Jiratchaya Thaiyanto"],
+  ["line", "จิรัชญา ไทยยันโต · Jiratchaya Thaiyanto"],
   ["gap"],
   ["head", "ค้นคว้าภาษา", "Language research"],
   ["line", "อมรรัตน์ ใจจา · Amornrat Jaijar"],
